@@ -1,0 +1,132 @@
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("fonts/RobotoCondensed-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}
+
+html {
+  overflow-y: scroll;
+}
+
+@supports (scrollbar-gutter: stable) {
+  html {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+/* Reserve scrollbar space for navigation only, never for the homepage image. */
+.home-root {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.home-nav {
+  container-type: inline-size;
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.home {
+  height: var(--viewport-height, 100vh);
+  height: 100dvh;
+  overflow: hidden;
+  background: #111 url("assets/homepage.png") center / cover no-repeat;
+  color: white;
+}
+
+header, nav {
+  display: flex;
+  align-items: center;
+}
+
+header {
+  color: white;
+  font: 400 min(4.667vw, 28px)/1.2 "Roboto Condensed", sans-serif;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  justify-content: space-between;
+  padding: min(6vw, 36px) min(4.67vw, 28px) 0;
+}
+
+@supports (width: 1cqw) {
+  .home-nav header {
+    font-size: min(4.667cqw, 28px);
+    padding: min(6cqw, 36px) min(4.67cqw, 28px) 0;
+  }
+}
+
+nav {
+  gap: 40px;
+}
+
+header a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+header a:hover, header a:focus-visible {
+  color: #c5c5c5;
+}
+
+.works {
+  background: #0a0a0a;
+  color: white;
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+header nav [aria-current="page"] {
+  color: #C82026;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 48px;
+  padding: 80px 96px;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.works .gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+}
+
+.gallery figcaption {
+  margin-top: 14px;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.gallery small {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  letter-spacing: normal;
+  color: #bdbdbd;
+}
+
+@media (max-width: 700px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    padding-top: clamp(40px, 12vw, 80px);
+    padding-inline: 6vw;
+  }
+}
+
+.gallery > a {
+  color: inherit;
+  text-decoration: none;
+}

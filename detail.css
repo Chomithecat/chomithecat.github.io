@@ -1,0 +1,285 @@
+/* Shared work detail typography. Bundled Roboto license: fonts/Roboto-OFL.txt */
+@font-face {
+  font-family: "Detail Text";
+  font-weight: 400;
+  src: local("HelveticaNeue"), local("Helvetica Neue Regular"),
+       url("fonts/Roboto-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Detail Text";
+  font-weight: 300;
+  src: local("HelveticaNeue-Light"), local("Helvetica Neue Light"),
+       url("fonts/Roboto-Light.ttf") format("truetype");
+  font-display: swap;
+}
+
+.detail {
+  --detail-font: "Detail Text", Arial, sans-serif;
+  --gray: #bdbdbd;
+}
+
+.detail .info {
+  font: 300 18px/1.6 var(--detail-font);
+  letter-spacing: normal;
+  font-synthesis: none;
+}
+.detail h1 { font: 400 24px/1.2 var(--detail-font); color: white; }
+.detail h2 { font: 400 24px var(--detail-font); color: white; }
+.detail .facts { font: 300 14px/1.5 var(--detail-font); color: var(--gray); }
+.detail .description { font-size: 17px; color: #D5D5D5; }
+.detail .description em { font-style: italic; font-synthesis: style; }
+.detail figcaption { font: 400 14px var(--detail-font); color: var(--gray); }
+
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+body > header a { pointer-events: auto; }
+
+.detail {
+  margin: 52px auto 80px;
+  --section-gap: 80px;
+  --group-gap: 32px;
+  --image-gap: 12px;
+}
+
+.detail > :is(.lead, .player):first-child {
+  width: 82vw;
+  margin-inline: auto;
+}
+
+.detail > .lead:first-child > .image-row > img,
+.player {
+  aspect-ratio: 16 / 9;
+}
+
+.detail > .lead:first-child > .image-row > img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.player {
+  margin: 0 auto;
+  background: black;
+}
+
+.player :is(button, iframe, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+}
+
+.player button {
+  --play-icon-width: clamp(16.8px, 3vw, 36px);
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Cover fractional-pixel seams without resizing the player or its iframe. */
+.player button img {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.player button::before,
+.player button svg {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.player button::before {
+  content: "";
+  width: calc(2 * var(--play-icon-width));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 40%);
+  transition: background-color 200ms ease;
+}
+
+.player button:hover::before {
+  background-color: rgb(0 0 0 / 60%);
+}
+
+.player button svg {
+  width: var(--play-icon-width);
+  margin-left: clamp(2px, 0.25vw, 3px);
+}
+
+.info, .stills, .process, .detail .installation {
+  width: 90%;
+  margin: var(--section-gap) auto 0;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+}
+
+.detail :is(h1, h2, p, figure) { margin: 0; }
+.facts { margin-top: 12px; }
+.description p + p { margin-top: 18px; }
+
+.installation figcaption a {
+  color: inherit;
+  text-decoration: underline 1px;
+  text-underline-offset: 2px;
+}
+
+.stills, .process, .installation-rows, .image-row {
+  display: grid;
+  gap: var(--group-gap);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.process { row-gap: 0; }
+.process h2 + figure { margin-top: 24px; }
+.process figure + figure { margin-top: var(--group-gap); }
+
+.image-row {
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--image-gap);
+}
+
+.detail :is(.stills, .image-row) img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.crop {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+}
+
+.detail .image-row .crop img {
+  position: absolute;
+  max-width: none;
+}
+
+.detail figcaption {
+  margin-top: 8px;
+  text-align: left;
+}
+
+.neighbors a {
+  position: fixed;
+  z-index: 3;
+  pointer-events: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5%;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.neighbors a:hover { color: white; }
+.neighbors .previous { left: 0; }
+.neighbors .next { right: 0; }
+.neighbors span { display: none; }
+.neighbors a::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: rotate(45deg);
+}
+.neighbors .previous::before { transform: rotate(225deg); }
+
+@media (max-width: 800px) {
+  .detail { margin-bottom: 48px; }
+  .info { grid-template-columns: 1fr; gap: 24px; }
+  .neighbors { margin: 40px 6vw 0; }
+  .neighbors a { position: static; transform: none; width: auto; height: 44px; }
+  .neighbors .next { margin-left: auto; }
+  .neighbors span { display: inline; }
+  .neighbors a::before { display: none; }
+}
+
+@media (max-width: 640px) {
+  .image-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+.reincarnation .gameplay {
+  width: 82vw;
+  margin: 80px auto 0;
+}
+
+.reincarnation .gameplay .player { width: 100%; }
+
+@media (min-width: 641px) {
+  .unfinished-body .vase-pair {
+    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  }
+
+  /* Match the 2:3 detail's height across the 36:64 columns. */
+  .unfinished-body .vase-pair img:last-child {
+    aspect-ratio: 32 / 27;
+    object-fit: cover;
+    object-position: 50% 38%;
+  }
+}
+
+.manifesto {
+  width: min(90%, 520px);
+  margin: 80px auto 0;
+  font: 300 18px/1.6 var(--detail-font);
+  color: #D5D5D5;
+  text-align: left;
+}
+
+.manifesto-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.languages {
+  font: 400 16px var(--detail-font);
+  color: var(--gray);
+}
+
+.languages button {
+  padding: 6px 2px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.languages button[aria-pressed="true"] {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.poem { white-space: pre-line; }
