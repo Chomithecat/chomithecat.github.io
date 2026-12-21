@@ -222,6 +222,23 @@ body > header a { pointer-events: auto; }
 }
 
 @media (max-width: 640px) {
+  .detail {
+    --group-gap: 24px;
+    --image-gap: var(--group-gap);
+  }
+
+  .detail > .info { margin-top: 48px; }
+  main.detail figcaption { font-size: 14px; }
+  .detail .installation + .installation { margin-top: var(--group-gap); }
+
+  .detail > :is(.lead, .player):first-child,
+  main.detail > :is(.player, .gameplay) { width: 90%; }
+
+  .detail > .lead:first-child > .image-row > img {
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
   .image-row { grid-template-columns: minmax(0, 1fr); }
 }
 
