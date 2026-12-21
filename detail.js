@@ -84,8 +84,16 @@ function loadPlayer(autoplay) {
 }
 
 document.querySelector("h1").textContent = work.title;
-for (const fact of [detail.year ?? work.year, detail.duration, work.medium]) {
-  if (fact) add(document.querySelector(".facts"), "div", fact);
+const facts = document.querySelector(".facts");
+if (detail.editions) {
+  facts.textContent = detail.editions[0];
+  const secondTitle = add(facts.parentElement, "h2", detail.videoTitle);
+  secondTitle.className = "edition-title";
+  add(facts.parentElement, "div", detail.editions[1]).className = "facts";
+} else {
+  for (const fact of [detail.year ?? work.year, detail.duration, work.medium]) {
+    if (fact) add(facts, "div", fact);
+  }
 }
 // Match complete catalogue titles, preferring the longest overlapping title.
 const titles = works.map(item => item.title).concat(detail.videoTitle).filter(Boolean)

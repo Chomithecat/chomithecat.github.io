@@ -160,7 +160,10 @@ const works = [
   { page: "a-manifesto.html",
     detail: {
       folder: "moving-image/animation/a manifesto/",
-      duration: "1 min 58 sec",
+      editions: [
+        "2023 · 3D animation and text · 1 min 58 sec",
+        "2024 · 3D animation · 10 sec"
+      ],
       videoTitle: "A Manifesto II",
       video: "https://www.youtube.com/embed/PA7B648AZlo",
       poster: "video-cover.webp?v=bded69982f14",
@@ -174,7 +177,7 @@ const works = [
         [{ file: "02-billboard.webp?v=ca1781c7cdd3", width: 2560, height: 1440 }]
       ]]
     },
-    title: "A Manifesto", year: "2023", medium: "3D animation, text",
+    title: "A Manifesto", year: "2023–2024", medium: "3D animation, text",
     coverPosition: "50% 50%", cover: "moving-image/animation/a manifesto/cover2.webp?v=5f7c0b3b987c" },
   { page: "landing.html",
     detail: {
