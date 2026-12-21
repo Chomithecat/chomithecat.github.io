@@ -160,10 +160,8 @@ const works = [
   { page: "a-manifesto.html",
     detail: {
       folder: "moving-image/animation/a manifesto/",
-      editions: [
-        "2023 · 3D animation and text · 1 min 58 sec",
-        "2024 · 3D animation · 10 sec"
-      ],
+      duration: "1 min 58 sec / 10 sec",
+      medium: "3D animation and text",
       videoTitle: "A Manifesto II",
       video: "https://www.youtube.com/embed/PA7B648AZlo",
       poster: "video-cover.webp?v=bded69982f14",
