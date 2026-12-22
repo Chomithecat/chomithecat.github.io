@@ -175,7 +175,7 @@ const works = [
         [{ file: "02-billboard.webp?v=ca1781c7cdd3", width: 2560, height: 1440 }]
       ]]
     },
-    title: "A Manifesto", year: "2023–2024", medium: "3D animation, text",
+    title: "A Manifesto", year: "2023", medium: "3D animation, text",
     coverPosition: "50% 50%", cover: "moving-image/animation/a manifesto/cover2.webp?v=5f7c0b3b987c" },
   { page: "landing.html",
     detail: {
