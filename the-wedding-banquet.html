@@ -29,6 +29,14 @@
   <style>
     .detail figcaption { font-size: 16px; }
     .detail > .player { width: 82vw; margin-top: 80px; }
+    @media (min-width: 641px) {
+      .info + .installation .image-row:only-child > img {
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: center bottom;
+      }
+      .info + .installation .image-row:only-child > img:last-child { object-position: center; }
+    }
   </style>
 </head>
 <body class="works">

@@ -34,10 +34,12 @@
       object-position: 100% center;
     }
     @media (min-width: 641px) {
-      .video-stills .image-row:last-child img {
+      .video-stills .image-row:last-child > img {
         aspect-ratio: 16 / 9;
-        object-fit: contain;
+        object-fit: cover;
+        object-position: 55% center;
       }
+      .video-stills .image-row:last-child > img:last-child { object-position: center; }
       .installation-views .image-row {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       }
