@@ -33,9 +33,16 @@
       .info + .installation .image-row:only-child > img {
         aspect-ratio: 16 / 9;
         object-fit: cover;
-        object-position: center bottom;
+        object-position: center 70%;
       }
       .info + .installation .image-row:only-child > img:last-child { object-position: center; }
+    }
+    /* In the stacked layout, trim the bright edge inside the original footprint. */
+    @media (max-width: 640px) {
+      .info + .installation .image-row:only-child > img:first-child {
+        transform: scale(1.008);
+        clip-path: inset(calc(50% - 50% / 1.008));
+      }
     }
   </style>
 </head>
